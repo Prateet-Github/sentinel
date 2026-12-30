@@ -1,4 +1,3 @@
-
 # Sentinel
 
 **Sentinel** is a high-performance, lightweight distributed edge platform and reverse proxy written in Go.
@@ -569,138 +568,7 @@ Atomic operations and synchronization primitives are used where appropriate. Rac
 go test -race ./...
 
 ```
-
 ---
-
-## Design Principles
-
-### 1. Measure Before Optimizing
-
-Performance decisions should be supported by:
-
-* Benchmarks
-* Profiling
-* Allocation measurements
-* Load testing
-* Concurrency testing
-
-### 2. Keep the Hot Path Simple
-
-The request path should minimize unnecessary:
-
-* Locks
-* Allocations
-* Memory copies
-* Coordination
-* External dependencies
-
-### 3. Correctness Before Micro-Optimization
-
-Performance improvements must preserve:
-
-* Routing correctness
-* Rate-limit behavior
-* Load-balancing behavior
-* Retry semantics
-* Circuit-breaker semantics
-* Request-body safety
-* Concurrency safety
-
-### 4. Clear Component Boundaries
-
-Routing, rate limiting, load balancing, health checking, circuit breaking, retries, and proxying are implemented as separate components.
-
-This makes each subsystem easier to:
-
-* Test
-* Benchmark
-* Profile
-* Replace
-* Optimize
-
-### 5. No Premature Distributed Complexity
-
-Sentinel is being built incrementally.
-
-The approach is:
-
-$$\text{Build} \longrightarrow \text{Test} \longrightarrow \text{Benchmark} \longrightarrow \text{Profile} \longrightarrow \text{Optimize} \longrightarrow \text{Scale}$$
-
-Distributed functionality is introduced only after the underlying Data Plane is understood and measurable.
-
----
-
-## Project Structure
-
-```text
-sentinel/
-│
-├── cmd/
-│   ├── sentinel/
-│   │   └── main.go
-│   │
-│   └── sentinel-control/
-│       └── main.go
-│
-├── internal/
-│   ├── config/
-│   ├── core/
-│   ├── dataplane/
-│   ├── controlplane/
-│   ├── router/
-│   ├── ratelimiter/
-│   ├── lb/
-│   ├── health/
-│   ├── circuitbreaker/
-│   ├── retry/
-│   └── proxy/
-│
-├── proto/
-│   ├── control.proto
-│   ├── control.pb.go
-│   └── control_grpc.pb.go
-│
-├── configs/
-│
-├── benchmarks/
-│
-├── go.mod
-├── go.sum
-├── Makefile
-└── README.md
-
-```
-
----
-
-## Current Status
-
-| Component | Status |
-| --- | --- |
-| Project Foundation | ✅ Complete |
-| Configuration | ✅ Complete |
-| Radix Router | ✅ Complete |
-| Load Balancing | ✅ Complete |
-| Health Checking | ✅ Complete |
-| Circuit Breaker | ✅ Complete |
-| Retry Engine | ✅ Complete |
-| Exponential Backoff | ✅ Complete |
-| Full Jitter | ✅ Complete |
-| Request Body Replay Safety | ✅ Complete |
-| Rate Limiter V1 | ✅ Complete |
-| Data Plane Integration | ✅ Complete |
-| Control Plane | ✅ Complete |
-| gRPC Streaming | ✅ Complete |
-| SQLite Persistence | ✅ Complete |
-| Dynamic Runtime Configuration | ✅ Complete |
-| Automatic Reconnection | ✅ Complete |
-| Graceful Shutdown | ✅ Complete |
-| Health / Readiness | ✅ Complete |
-| Unit Tests | ✅ Complete |
-| Integration Tests | ✅ Complete |
-| Race Detection | ✅ Complete |
-| Benchmarking | ✅ Complete |
-| Initial Profiling | ✅ Complete |
 
 ### Current Focus
 
@@ -723,40 +591,6 @@ Planned optimization work includes:
 * End-to-end latency optimization
 
 The goal is to improve performance based on measured bottlenecks rather than premature micro-optimization.
-
----
-
-## Future Work
-
-Potential future areas include:
-
-```text
-Performance Optimization
-        │
-        ▼
-Advanced Observability
-        │
-        ├── Metrics
-        └── Tracing
-        │
-        ▼
-Service Discovery
-        │
-        ▼
-Distributed Rate Limiting
-        │
-        ▼
-Advanced Control Plane
-        │
-        ▼
-Configuration Distribution
-        │
-        ▼
-Larger-Scale Distributed Edge
-
-```
-
-*These are future directions rather than requirements for the current milestone.*
 
 ---
 
@@ -797,25 +631,6 @@ It explores:
 * Performance engineering
 
 The project prioritizes understanding the system from the inside out rather than simply assembling existing infrastructure components.
-
----
-
-## Development Philosophy
-
-Every major feature follows an engineering loop:
-
-$$\text{Design} \longrightarrow \text{Implement} \longrightarrow \text{Test} \longrightarrow \text{Concurrency Test} \longrightarrow \text{Race Detection} \longrightarrow \text{Benchmark} \longrightarrow \text{Profile} \longrightarrow \text{Optimize}$$
-
-The objective is to make Sentinel **correct first, measurable second, and faster through evidence-driven optimization**.
-
----
-
-## Status
-
-* **Sentinel:** Feature Complete
-* **Current Phase:** Data Plane Performance Optimization
-* **Control Plane:** Implemented
-* **Next Goal:** Profile $\rightarrow$ Identify Bottlenecks $\rightarrow$ Optimize $\rightarrow$ Benchmark Again
 
 ---
 
